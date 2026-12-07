@@ -654,7 +654,25 @@
             }
         });
 
-        function getStoredPin() {
+
+    function getStoredPin() {
+    try {
+        const savedPin = localStorage.getItem(PIN_STORAGE_KEY);
+
+        // Migrasi PIN default lama ke PIN baru
+        if (!savedPin || savedPin === "1601") {
+            localStorage.setItem(PIN_STORAGE_KEY, DEFAULT_PIN);
+            return DEFAULT_PIN;
+        }
+
+        // Tetap pertahankan PIN khusus yang pernah dibuat admin
+        return savedPin;
+
+    } catch (e) {
+        return DEFAULT_PIN;
+    }
+}
+        unction getStoredPin() {
             try {
                 return localStorage.getItem(PIN_STORAGE_KEY) || DEFAULT_PIN;
             } catch (e) {
